@@ -14,7 +14,7 @@
 <style>
 :root{
   --pink:#F50062;--pink-dark:#C40054;--pink-hover:#A80047;--pink-soft:#FFE3ED;--blush:#FFF1F6;
-  --page:#FFF9FC;--surface:#FFFFFF;--navy:#111D35;--muted:#576177;--line:#F0D7E2;
+  --page:#f6f7fa;--surface:#FFFFFF;--navy:#111D35;--muted:#576177;--line:#F0D7E2;
   --green:#16845A;--green-soft:#E5F6ED;--green-ink:#125F43;--amber:#A65D00;--amber-soft:#FFF1D9;--amber-ink:#855000;
   --on-accent:#FFFFFF;--header:rgba(255,255,255,.94);--strip:#111D35;--strip-ink:#FFFFFF;
   --glow:#FFD3E3;--hero-end:#FFF1F6;--shadow:0 10px 30px rgba(17,29,53,.06);--shadow-strong:0 10px 30px rgba(17,29,53,.08);
@@ -78,7 +78,7 @@ nav.journey ol{list-style:none;margin:0 auto;padding:12px 20px;display:flex;gap:
 nav.journey a{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;text-decoration:none;color:var(--muted);font-weight:600;font-size:14px;border:1px solid transparent}
 nav.journey a:hover{background:var(--blush);color:var(--navy);border-color:var(--line)}
 nav.journey .n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--pink-soft);color:var(--pink-dark);font-size:12px;font-weight:800}
-section.step{padding:72px 0;border-bottom:1px solid var(--line);scroll-margin-top:64px}
+section.step{padding:72px 0;border-bottom:1px solid var(--line);scroll-margin-top:0}
 section.step:nth-of-type(even){background:var(--surface)}
 .head{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
 .head .n{font-family:"Plus Jakarta Sans";font-weight:800;color:var(--pink);font-size:15px;font-variant-numeric:tabular-nums}
@@ -139,7 +139,7 @@ header.top .cta{flex-wrap:nowrap;gap:8px}
 </style>
 <style id="journey-nav">
 /* Section navigation: one slim pinned bar (where you are, four stages, prev/next, all sections) */
-nav.journey{position:sticky;top:64px;z-index:15;background:var(--surface);border-bottom:1px solid var(--line);overflow:visible}
+nav.journey{position:sticky;top:var(--bar-h,0px);transition:top .28s ease;z-index:15;background:var(--surface);border-bottom:1px solid var(--line);overflow:visible}
 nav.journey .bar{display:flex;align-items:center;gap:16px;height:56px}
 nav.journey .where{margin:0;flex:1;min-width:0;display:flex;align-items:baseline;gap:8px;font-weight:700;white-space:nowrap;overflow:hidden}
 nav.journey .where #label{overflow:hidden;text-overflow:ellipsis}
@@ -182,18 +182,15 @@ nav.journey .progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;ba
 <meta property="og:type" content="website">
 </head>
 <body>
-<div class="strip">Concept prototype by <a href="https://samsm.vercel.app/" style="color:inherit;text-decoration:underline;text-underline-offset:2px">Sameer Mittimani</a>. Not an official Rapido product.</div>
-<header class="top"><div class="wrap">
-  <a class="brand" href="./"><img src="ownly-logo.jpg" alt=""><b><span>ownly</span> together</b></a>
-  <div class="cta"><button class="pill theme-toggle" type="button" id="theme" aria-label="Switch to dark mode" title="Light or dark"><span aria-hidden="true">◐</span></button><a class="pill" href="https://github.com/cercit/ownly.food">Code on GitHub</a><a class="pill primary" href="https://ownly-together.vercel.app/">Try the prototype</a></div>
-</div></header>
+<script src="https://samsm.vercel.app/assets/frame.js?v=2" data-site="ownly"></script>
+<div class="strip">Concept prototype. Not an official Rapido product.</div>
 
 <section class="hero"><div class="wrap">
   <div>
     <p class="eyebrow">Product case study · Chennai launch concept</p>
     <h1>Order together. <em>Pay your share.</em> No more chasing.</h1>
     <p class="lede">Ownly is Rapido's zero-commission food app. It runs in Bengaluru and Hyderabad but not yet in Chennai. I designed group ordering as the way it launches there, then built and tested a working prototype, from the research plan to a live app on a real database.</p>
-    <div class="cta"><a class="pill primary" href="https://ownly-together.vercel.app/">Open the live prototype</a><a class="pill" href="#problem">Read the case study</a></div>
+    <div class="cta"><a class="pill primary main-action" href="https://ownly-together.vercel.app/">Open the live prototype</a><a class="pill" href="#problem">Read the case study</a></div>
   </div>
   <figure><button class="shot" data-full="img/app-confirmed.webp" aria-label="Open screenshot of the order confirmation"><img src="img/app-confirmed.webp" alt="The live prototype: order placed, with Pay my share, Track the order and a map of Chennai" loading="eager"></button>
     <figcaption>The live prototype after a real three-person test order.</figcaption></figure>
@@ -422,10 +419,7 @@ nav.journey .progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;ba
 </div></section>
 </main>
 
-<footer><div class="wrap">
-  <div class="cta"><a class="pill primary" href="https://ownly-together.vercel.app/">Try the live prototype</a><a class="pill" href="https://github.com/cercit/ownly.food">See the code and documents</a><a class="pill" href="https://samsm.vercel.app">About me</a></div>
-  <p>Built by <a href="https://samsm.vercel.app/">Sameer Shreenivas Mittimani</a> for the IIT Roorkee × Masai product management course, October 2026.<br>Ownly and Rapido belong to their owners. This is a concept prototype, not an official Rapido product. Payments are a demo; no real money moves.</p>
-</div></footer>
+
 
 <dialog id="viewer" aria-label="Image viewer"><button type="button" aria-label="Close" onclick="this.closest('dialog').close()">×</button><img alt=""><p></p></dialog>
 <script>
@@ -436,16 +430,6 @@ nav.journey .progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;ba
     v.querySelector('p').textContent = img.alt; v.showModal();
   }));
   v.addEventListener('click', e => { if (e.target === v) v.close(); });
-  const root = document.documentElement, btn = document.getElementById('theme');
-  const dark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-  const label = () => btn.setAttribute('aria-label', dark() ? 'Switch to light mode' : 'Switch to dark mode');
-  label();
-  btn.addEventListener('click', () => {
-    const next = dark() ? 'light' : 'dark';
-    root.dataset.theme = next;
-    try { localStorage.setItem('sameer-portfolio-theme', next); } catch (e) {}
-    label();
-  });
 
 
   // Section navigation: where you are, four stages, prev/next, all sections, progress
@@ -465,7 +449,7 @@ nav.journey .progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;ba
     document.getElementById('prev').disabled = i === 0;
     document.getElementById('next').disabled = i === links.length - 1;
   };
-  const offset = () => document.querySelector('header.top').offsetHeight + nav.querySelector('.bar').offsetHeight;
+  const offset = () => (parseFloat(document.documentElement.style.getPropertyValue('--bar-h')) || 0) + nav.querySelector('.bar').offsetHeight;
   const posOf = el => el.getBoundingClientRect().top + window.scrollY - offset();
   const onScroll = () => {
     let i = 0;
